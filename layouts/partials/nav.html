@@ -93,14 +93,16 @@
         <div class="flex items-center space-x-4" data-animation="social">
           {{ if .Site.Params.linkedin_url }}
           <a href="{{ .Site.Params.linkedin_url }}" target="_blank" rel="noopener noreferrer"
+            aria-label="LinkedIn"
             class="text-text-primary dark:text-text-primary transition-transform duration-300 hover:scale-125">
-            <i class="fab fa-linkedin-in text-xl"></i>
+            <i class="fab fa-linkedin-in text-xl" aria-hidden="true"></i>
           </a>
           {{ end }}
           {{ if .Site.Params.github_url }}
           <a href="{{ .Site.Params.github_url }}" target="_blank" rel="noopener noreferrer"
+            aria-label="GitHub"
             class="text-text-primary dark:text-text-primary transition-transform duration-300 hover:scale-125">
-            <i class="fab fa-github text-xl"></i>
+            <i class="fab fa-github text-xl" aria-hidden="true"></i>
           </a>
           {{ end }}
           {{ $calendlyIcon := resources.Get "images/calendly-icon.svg" }}
@@ -113,19 +115,23 @@
           {{ end }}
         </div>
         <!-- Dark Mode Toggle -->
-        <button id="darkModeToggle" class="text-text-primary dark:text-text-primary focus:outline-none">
-          <i class="fas fa-toggle-on dark:hidden"></i>
-          <i class="fas fa-toggle-off hidden dark:block"></i>
+        <button id="darkModeToggle" type="button" aria-label="Toggle dark mode"
+          class="text-text-primary dark:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded">
+          <i class="fas fa-toggle-on dark:hidden" aria-hidden="true"></i>
+          <i class="fas fa-toggle-off hidden dark:block" aria-hidden="true"></i>
         </button>
       </div>
       <div class="lg:hidden flex items-center space-x-4">
         <!-- Dark Mode Toggle Mobile -->
-        <button id="darkModeToggleMobile" class="text-text-primary dark:text-text-primary focus:outline-none">
-          <i class="fas fa-toggle-on dark:hidden"></i>
-          <i class="fas fa-toggle-off hidden dark:block"></i>
+        <button id="darkModeToggleMobile" type="button" aria-label="Toggle dark mode"
+          class="text-text-primary dark:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded">
+          <i class="fas fa-toggle-on dark:hidden" aria-hidden="true"></i>
+          <i class="fas fa-toggle-off hidden dark:block" aria-hidden="true"></i>
         </button>
-        <button id="menu-btn" class="text-text-primary dark:text-text-primary">
-          <i class="fas fa-bars text-2xl"></i>
+        <button id="menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="text-text-primary dark:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded">
+          <i class="fas fa-bars text-2xl" aria-hidden="true"></i>
         </button>
       </div>
     </div>
@@ -200,14 +206,16 @@
         data-animation="social">
         {{ if .Site.Params.linkedin_url }}
         <a href="{{ .Site.Params.linkedin_url }}" target="_blank" rel="noopener noreferrer"
+          aria-label="LinkedIn"
           class="text-text-primary dark:text-text-primary transition-transform duration-300 hover:scale-125">
-          <i class="fab fa-linkedin-in text-2xl"></i>
+          <i class="fab fa-linkedin-in text-2xl" aria-hidden="true"></i>
         </a>
         {{ end }}
         {{ if .Site.Params.github_url }}
         <a href="{{ .Site.Params.github_url }}" target="_blank" rel="noopener noreferrer"
+          aria-label="GitHub"
           class="text-text-primary dark:text-text-primary transition-transform duration-300 hover:scale-125">
-          <i class="fab fa-github text-2xl"></i>
+          <i class="fab fa-github text-2xl" aria-hidden="true"></i>
         </a>
         {{ end }}
         {{ $calendlyIcon := resources.Get "images/calendly-icon.svg" }}
@@ -234,25 +242,18 @@
   <script>
     // Intelligent navigation for section links
     document.addEventListener('DOMContentLoaded', function () {
-      console.log('Navigation script loaded');
-
       const sectionLinks = document.querySelectorAll('.section-link');
-      console.log('Found section links:', sectionLinks.length);
       const homePath = '{{ .Site.Home.RelPermalink }}';
 
       sectionLinks.forEach(link => {
         link.addEventListener('click', function (e) {
           e.preventDefault();
-          console.log('Section link clicked:', this.getAttribute('data-section'));
 
           const section = this.getAttribute('data-section');
           const isHomePage = window.location.pathname === homePath || window.location.pathname === homePath + 'index.html' || window.location.pathname === homePath.replace(/\/$/, '');
-          console.log('Is home page:', isHomePage);
 
           if (isHomePage) {
-            // On home page, scroll to section
             const targetElement = document.querySelector(section);
-            console.log('Target element found:', !!targetElement);
             if (targetElement) {
               targetElement.scrollIntoView({
                 behavior: 'instant',
@@ -260,8 +261,6 @@
               });
             }
           } else {
-            // On other pages, navigate to home page with section
-            console.log('Navigating to:', homePath + section);
             window.location.href = homePath + section;
           }
         });
@@ -269,14 +268,10 @@
 
       // Handle hash fragments when page loads
       function handleHashScroll() {
-        console.log('Checking for hash:', window.location.hash);
         if (window.location.hash) {
           const targetElement = document.querySelector(window.location.hash);
-          console.log('Hash target element found:', !!targetElement);
           if (targetElement) {
-            // Small delay to ensure page is fully loaded
             setTimeout(() => {
-              console.log('Scrolling to hash target');
               targetElement.scrollIntoView({
                 behavior: 'instant',
                 block: 'start'
@@ -286,24 +281,25 @@
         }
       }
 
-      // Handle hash on page load
       handleHashScroll();
-
-      // Also try after a longer delay in case page is still loading
       setTimeout(handleHashScroll, 500);
       setTimeout(handleHashScroll, 1000);
 
-      // Handle hash changes (for browser back/forward)
-      window.addEventListener('hashchange', function () {
-        console.log('Hash changed to:', window.location.hash);
-        handleHashScroll();
-      });
-
-      // Fallback: check for hash on window load as well
+      window.addEventListener('hashchange', handleHashScroll);
       window.addEventListener('load', function () {
-        console.log('Window loaded, checking hash');
         setTimeout(handleHashScroll, 200);
       });
+
+      // Sync aria-expanded on mobile menu button after theme scripts toggle visibility
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          requestAnimationFrame(function () {
+            menuBtn.setAttribute('aria-expanded', String(!mobileMenu.classList.contains('hidden')));
+          });
+        });
+      }
     });
 
     // Submenu toggle (desktop + mobile button triggers)
@@ -313,10 +309,8 @@
         const group = this.closest('.group');
         const isOpen = group.classList.contains('open');
 
-        // Close all other submenus
         document.querySelectorAll('.group').forEach(g => g.classList.remove('open'));
 
-        // Toggle current submenu
         if (!isOpen) {
           group.classList.add('open');
         }
@@ -341,11 +335,12 @@
 
     // Close mobile menu when clicking menu items (language trigger is a button, so ignored)
     document.querySelectorAll('#mobile-menu a').forEach(link => {
-      link.addEventListener('click', function (e) {
-        document.getElementById('mobile-menu').classList.add('hidden');
+      link.addEventListener('click', function () {
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuBtn = document.getElementById('menu-btn');
+        if (mobileMenu) mobileMenu.classList.add('hidden');
+        if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
       });
     });
-
-
   </script>
 </nav>

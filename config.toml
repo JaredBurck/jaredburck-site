@@ -1,5 +1,5 @@
 baseURL = "https://jaredburck.pages.dev"
-languageCode = "en-us"
+locale = "en-us"
 title = "Jared Burck"
 theme = "careercanvas"
 enableRobotsTXT = true
@@ -9,7 +9,7 @@ defaultContentLanguageInSubdir = false
 [languages]
   [languages.en]
     contentDir = "content/en"
-    languageName = "English"
+    label = "English"
     weight = 1
     [languages.en.params]
       tagline = "Architect | Developer | Engineer"
@@ -19,12 +19,12 @@ defaultContentLanguageInSubdir = false
 
   [languages.es]
     contentDir = "content/es"
-    languageName = "Español"
+    label = "Español"
     weight = 2
 
   [languages.fr]
     contentDir = "content/fr"
-    languageName = "Français"
+    label = "Français"
     weight = 3
 
 [build]
@@ -52,8 +52,11 @@ defaultContentLanguageInSubdir = false
   resume_label = "View CV/Resume"
   sectionPagesMenu = "main"
   formspreeendpoint = "https://api.web3forms.com/submit"
-  web3formskey = "5d216d58-7ef0-4beb-a1c1-0a589024a67d"
-  pexelsapikey = "86ets1PBX5bI1QMaIfP3W1OGgEB0sfcBevOPN8UvHtcXVW70VCDv004i"
+  # Provide via environment variables in Cloudflare Pages / CI (do not commit secrets):
+  #   HUGO_PARAMS_WEB3FORMSKEY
+  #   HUGO_PARAMS_PEXELSAPIKEY
+  web3formskey = ""
+  pexelsapikey = ""
 
   [[params.social]]
     icon = "linkedin-in"

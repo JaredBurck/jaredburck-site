@@ -20,14 +20,22 @@ jobs:
         with:
           submodules: recursive
       
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          hugo-version: 'latest'
+          node-version: '26'
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.172.4'
           extended: true
       
       - name: Build
-        run: npm install && hugo --minify
+        env:
+          HUGO_PARAMS_PEXELSAPIKEY: ${{ secrets.HUGO_PARAMS_PEXELSAPIKEY }}
+          HUGO_PARAMS_WEB3FORMSKEY: ${{ secrets.HUGO_PARAMS_WEB3FORMSKEY }}
+        run: npm install && hugo --gc --minify
       
 #      - name: Deploy to Cloudflare Pages
 #        uses: cloudflare/pages-action@v1

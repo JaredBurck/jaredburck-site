@@ -99,9 +99,11 @@ git push
 - [ ] **Root directory**: `/` (empty)
 - [ ] **Node version**: 18.x or higher (if specified)
 
-✅ **Environment variables (if needed):**
-- [ ] `HUGO_VERSION`: `0.155.3` (or latest extended)
-- [ ] `NODE_VERSION`: `18` (or higher)
+✅ **Environment variables:**
+- [ ] `HUGO_VERSION`: `0.172.4` (Hugo Extended `>= 0.158.0`)
+- [ ] `NODE_VERSION`: `26`
+- [ ] `HUGO_PARAMS_WEB3FORMSKEY`: set in Cloudflare Pages
+- [ ] `HUGO_PARAMS_PEXELSAPIKEY`: set in Cloudflare Pages (optional)
 
 ✅ **Build settings for submodules:**
 - [ ] **Submodules**: Enabled/Checked

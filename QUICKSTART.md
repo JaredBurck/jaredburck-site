@@ -90,8 +90,10 @@ git push -u origin main
 4. **Environment Variables** (optional but recommended):
    - Click **Environment variables**
    - Add:
-     - `HUGO_VERSION`: `0.155.3`
-     - `NODE_VERSION`: `18`
+     - `HUGO_VERSION`: `0.172.4`
+     - `NODE_VERSION`: `26`
+     - `HUGO_PARAMS_WEB3FORMSKEY`: your Web3Forms access key
+     - `HUGO_PARAMS_PEXELSAPIKEY`: your Pexels API key (optional)
 
 5. **Submodules:**
    - Ensure **Submodules** checkbox is enabled
@@ -188,12 +190,9 @@ Edit color palettes in `config.toml`:
 
 ### Configure Contact Form
 
-1. Sign up at https://formspree.io/
-2. Get your endpoint URL
-3. Update `hugo.toml`:
-   ```toml
-   formspreeendpoint = "https://formspree.io/f/YOUR_ENDPOINT"
-   ```
+1. Sign up at https://web3forms.com/ and obtain an access key
+2. Set `HUGO_PARAMS_WEB3FORMSKEY` in `.env` (for local development — see `.env.example`) and in Cloudflare Pages environment variables
+3. Ensure `formspreeendpoint = "https://api.web3forms.com/submit"` is set in `config.toml`
 
 ## 🔄 Continuous Deployment
 

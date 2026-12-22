@@ -5,21 +5,21 @@ Context: This is the source code for Jared Burck's personal portfolio and blog. 
 ## 🛠 Tech Stack & Environment
 - **Primary Framework:** Hugo, CareerCanvas Theme (by Felipe Cordero)
 - **Hosting:** Cloudflare Pages
-- **Environment:** macOS (Homebrew), Node.js/npm (for assets/scripts)
-- **Deployment:** Automatic via Cloudflare Pages and GitHub Actions as alternative (but not used today for deployment)
+- **Environment:** macOS (Homebrew), Hugo Extended (`0.172.4`), Node.js (`26`) / npm (for Tailwind/PostCSS)
+- **Deployment:** Automatic via Cloudflare Pages; GitHub Actions runs build verification on push/PR
 
 ## 📜 Coding Standards
 - **General:** Prefer semantic HTML5 and accessible (A11Y) components
 - **Styling:** Follow the existing theme's CSS/SCSS patterns. If using Tailwind, avoid over-nesting classes
-- **Content:** Blog posts are in Markdown (`content/posts/`). Front-matter should use YAML
+- **Content:** Blog posts are in Markdown (`content/en/blog/`). Front-matter should use YAML (`---`)
 - **Naming:** Use kebab-case for filenames and image assets
 - **Tone:** Professional, technical, and architecturally focused (consistent with a Red Hat Managing Architect profile)
 
 ## 🚀 Key Commands
-- **Development:** `hugo server -D`
-- **Build:** `hugo --gc --minify` OR `npm run build`
-- **Linting:** `npm run lint` (if configured)
-- **New Content:** `hugo new posts/my-new-post.md`
+- **Development:** `npm run dev` (loads `.env` if present) or `hugo server -D`
+- **Build:** `npm run build` (`hugo --gc --minify`)
+- **New Content:** `hugo new content/en/blog/my-new-post.md`
+- **Secrets:** Set `HUGO_PARAMS_PEXELSAPIKEY` and `HUGO_PARAMS_WEB3FORMSKEY` in `.env` (local) or Cloudflare Pages environment variables — never commit keys to `config.toml`
 
 ## 🏗 Architecture Decisions
 - **Structure:** - `/content`: All Markdown and media assets.

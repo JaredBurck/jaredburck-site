@@ -47,11 +47,14 @@ This guide walks you through deploying your Hugo site to Cloudflare Pages.
    - **Project name**: `jaredburck-site`
    - **Production branch**: `main`
    - **Framework preset**: `Hugo`
-   - **Build command**: `hugo --minify`
+   - **Build command**: `hugo --gc --minify`
    - **Build output directory**: `public`
    - **Root directory**: `/` (leave empty)
-   - **Environment variables**: (optional, add if needed)
-     - `HUGO_VERSION`: `0.155.3` (or latest extended version)
+   - **Environment variables**:
+     - `HUGO_VERSION`: `0.172.4`
+     - `NODE_VERSION`: `26`
+     - `HUGO_PARAMS_WEB3FORMSKEY`: your Web3Forms access key
+     - `HUGO_PARAMS_PEXELSAPIKEY`: your Pexels API key (optional)
 
 4. **Advanced Settings**:
    - Click **Save and Deploy**
@@ -122,8 +125,8 @@ After deployment, verify:
 
 ### Build Fails
 
-1. **Check Hugo version**: Ensure Cloudflare uses Hugo Extended version
-   - Add environment variable: `HUGO_VERSION=0.155.3`
+1. **Check Hugo version**: Ensure Cloudflare uses Hugo Extended version (`>= 0.158.0`)
+   - Set environment variable: `HUGO_VERSION=0.172.4`
 
 2. **Check submodules**: Ensure theme submodule is initialized
    ```bash

@@ -3,11 +3,9 @@
   "version": "1.0.0",
   "description": "Personal resume website built with Hugo and CareerCanvas theme",
   "scripts": {
-    "dev": "hugo server",
-    "build": "hugo --minify",
-    "preview": "hugo server --buildDrafts",
-    "build:css": "tailwindcss -i ./themes/careercanvas/assets/css/main.css -o ./themes/careercanvas/static/css/main.css --minify",
-    "watch:css": "tailwindcss -i ./themes/careercanvas/assets/css/main.css -o ./themes/careercanvas/static/css/main.css --watch"
+    "dev": "sh -c '[ -f .env ] && set -a && . ./.env && set +a; hugo server'",
+    "build": "hugo --gc --minify",
+    "preview": "sh -c '[ -f .env ] && set -a && . ./.env && set +a; hugo server --buildDrafts'"
   },
   "devDependencies": {
     "@tailwindcss/aspect-ratio": "^0.4.2",

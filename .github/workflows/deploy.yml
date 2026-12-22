@@ -1,4 +1,4 @@
-name: Deploy to Cloudflare Pages
+name: Build Check
 
 on:
   push:
@@ -9,17 +9,16 @@ on:
       - main
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      deployments: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           submodules: recursive
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -30,18 +29,9 @@ jobs:
         with:
           hugo-version: '0.172.4'
           extended: true
-      
+
       - name: Build
         env:
           HUGO_PARAMS_PEXELSAPIKEY: ${{ secrets.HUGO_PARAMS_PEXELSAPIKEY }}
           HUGO_PARAMS_WEB3FORMSKEY: ${{ secrets.HUGO_PARAMS_WEB3FORMSKEY }}
         run: npm install && hugo --gc --minify
-      
-#      - name: Deploy to Cloudflare Pages
-#        uses: cloudflare/pages-action@v1
-#        with:
-#          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-#          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-#          projectName: jaredburck-site
-#          directory: public
-#          gitHubToken: ${{ secrets.GITHUB_TOKEN }}

@@ -6,7 +6,8 @@ Personal resume website built with [Hugo](https://gohugo.io/) and the [CareerCan
 
 ### Prerequisites
 
-- [Hugo Extended](https://gohugo.io/installation/) (v0.147.1 or higher)
+- [Hugo Extended](https://gohugo.io/installation/) (v0.158.0 or higher; pinned to `0.172.4`)
+- Node.js (v26) & npm
 - Git
 
 ### Local Development
@@ -82,9 +83,9 @@ This site is deployed on [Cloudflare Pages](https://pages.cloudflare.com/).
 
 ### Cloudflare Pages Configuration
 
-- **Build command**: `hugo --minify`
+- **Build command**: `hugo --gc --minify`
 - **Build output directory**: `public`
-- **Hugo version**: `0.155.3` (or latest extended version)
+- **Environment variables**: `HUGO_VERSION=0.172.4`, `NODE_VERSION=26`, `HUGO_PARAMS_WEB3FORMSKEY`, `HUGO_PARAMS_PEXELSAPIKEY`
 
 ### Manual Deployment
 

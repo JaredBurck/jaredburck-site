@@ -1,6 +1,6 @@
 {{ if .IsHome }}
-{{ $baseURL := .Site.BaseURL }}
-{{ $image := printf "%s%s" $baseURL (.Site.Params.profile_image | strings.TrimPrefix "/") }}
+{{ $baseURL := .Site.Home.Permalink }}
+{{ $image := .Site.Params.profile_image | absURL }}
 {{ $title := printf "%s | %s" .Site.Title (.Site.Language.Params.tagline | default "") }}
 <script type="application/ld+json">
 {

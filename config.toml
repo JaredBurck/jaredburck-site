@@ -1,4 +1,4 @@
-baseURL = "https://jaredburck.pages.dev"
+baseURL = "https://jaredburck.pages.dev/"
 locale = "en-us"
 title = "Jared Burck"
 theme = "careercanvas"
@@ -16,16 +16,7 @@ defaultContentLanguageInSubdir = false
       hero_description = "Multi-dimensional problem solver and chief imagination officer with the ability to adapt and succeed on almost any strategic or tactical challenge under almost any deadline. Stellar program and project management, from initial design concept to final completion and delivery! Proven concepting, strategic, design, copy writing and content development skills with the consistent ability to persuade, educate and communicate the client's message, brand and vision. Big picture thinking, using creativity to turn client problems into customer solutions."
       hero_location = "Austin, Texas"
       collab_tags = ["Kubernetes/OpenShift", "AI/ML", "Automation", "Hybrid/Multi/Sovereign Cloud"]
-
-  [languages.es]
-    contentDir = "content/es"
-    label = "Español"
-    weight = 2
-
-  [languages.fr]
-    contentDir = "content/fr"
-    label = "Français"
-    weight = 3
+      resume_url = "/files/jaredburck-cv-resume-en.pdf"
 
 [build]
   writeStats = true
@@ -45,7 +36,7 @@ defaultContentLanguageInSubdir = false
   github_text = "github.com/JaredBurck"
   calendly_url = ""
   calendly_height = "700px"
-  copyright = "© 2026 | Jared Burck"
+  copyright = "Jared Burck"
   resume_url_en = "/files/jaredburck-cv-resume-en.pdf"
   resume_url_es = "/files/jaredburck-cv-resume-es.pdf"
   resume_url_fr = "/files/jaredburck-cv-resume-fr.pdf"

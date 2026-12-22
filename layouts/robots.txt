@@ -25,5 +25,5 @@ Disallow: /
 User-agent: Amazonbot
 Disallow: /
 
-# Reference your Sitemap (replace with your actual domain)
-Sitemap: {{ .Site.BaseURL }}sitemap.xml
+# Reference your Sitemap
+Sitemap: {{ "sitemap.xml" | absURL }}

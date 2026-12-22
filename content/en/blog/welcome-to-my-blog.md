@@ -36,7 +36,7 @@ This website is built with:
 - **Tailwind CSS**: For modern, utility-first styling
 - **CareerCanvas**: Theme designed by Felipe Cordero for technical professionals
 - **GitHub**: For version control and deployment (GitHub Actions configured but deployment not used today)
-- **CloudFlare**: For domain registrar and deployment
+- **Cloudflare**: For domain registrar and deployment
 
 ## Join Me on This Journey
 

@@ -9,7 +9,7 @@ intro: >-
 domains:
   - icon: "code"
     title: "Full Stack Development"
-    description: "Building scalable full-stack solutions with Python (FastAPI, NestJS) and React (Next.js, TypeScript), maintaining 50/50 backend/frontend split. Expertise in OOP principles, design patterns (DRY, YAGNI, SOLID), and microservices architecture."
+    description: "Building scalable full-stack solutions with Go, Rust, Java, Python (FastAPI), Node.js (NestJS), and/or React (Next.js, TypeScript), maintaining 50/50 backend/frontend split. Expertise in OOP principles, design patterns (DRY, YAGNI, SOLID), and microservices architecture."
     devicon_class: "devicon-python-plain colored"
 
   - icon: "brain"

@@ -28,6 +28,7 @@ defaultContentLanguageInSubdir = false
   email = "jared@jaredburck.biz"
   profile_image = "/images/jaredburck-profile.jpg"
   author = "Jared Burck"
+  blog_disclaimer = "The views and opinions expressed in this post are my own and do not necessarily reflect the official policy or position of Red Hat or any current or former employer."
   og_image = "images/og-austin.jpg"
   description = "Jared Burck's personal website for self promotion and branding"
   linkedin_url = "https://linkedin.com/in/JaredBurck"

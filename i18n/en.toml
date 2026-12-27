@@ -9,6 +9,15 @@ other = "by"
 [posted_on]
 other = "Posted on"
 
+[published_on]
+other = "Published on"
+
+[last_updated]
+other = "Last updated"
+
+[disclaimer]
+other = "Disclaimer"
+
 [tags]
 other = "Tags"
 

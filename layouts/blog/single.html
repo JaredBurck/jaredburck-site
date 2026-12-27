@@ -1,0 +1,117 @@
+{{ define "main" }}
+<section class="pt-8 pb-12 bg-bg dark:bg-bg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row gap-8">
+      <!-- Main Content -->
+      <article class="{{ if or .Params.tags (and .Content (gt (len .Content) 500)) }}lg:w-2/3{{ else }}w-full{{ end }}">
+        <header class="mb-8 text-center">
+          <h1 class="text-3xl font-bold mb-4 font-heading text-text-primary dark:text-text-primary">{{ .Title }}</h1>
+
+          {{ $author := .Params.author | default .Site.Params.author | default .Site.Params.name }}
+          <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-text-secondary dark:text-text-secondary">
+            {{ with $author }}
+            <span class="inline-flex items-center gap-1.5">
+              <i class="fas fa-user text-primary dark:text-primary-light" aria-hidden="true"></i>
+              <span>{{ i18n "by" | default "By" | title }} <strong class="font-semibold text-text-primary dark:text-text-primary">{{ . }}</strong></span>
+            </span>
+            {{ end }}
+
+            {{ if not .Date.IsZero }}
+            <span class="inline-flex items-center gap-1.5">
+              <i class="fas fa-calendar-alt text-primary dark:text-primary-light" aria-hidden="true"></i>
+              <span>{{ i18n "published_on" | default "Published on" }} <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></span>
+            </span>
+            {{ end }}
+
+            {{ if and (not .Lastmod.IsZero) (gt (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02")) }}
+            <span class="inline-flex items-center gap-1.5">
+              <i class="fas fa-sync-alt text-primary dark:text-primary-light" aria-hidden="true"></i>
+              <span>{{ i18n "last_updated" | default "Last updated" }} <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time></span>
+            </span>
+            {{ end }}
+          </div>
+        </header>
+
+        <div class="prose max-w-none prose-lg markdown-content dark:prose-invert prose-gray [&_iframe]:min-h-[600px] [&_iframe]:w-full [&_img+em]:block [&_img+em]:text-center [&_img+em]:font-bold">
+          {{ .Content }}
+        </div>
+
+        {{ $showDisclaimer := true }}
+        {{ if isset .Params "show_disclaimer" }}
+          {{ $showDisclaimer = .Params.show_disclaimer }}
+        {{ end }}
+        {{ $disclaimer := .Params.disclaimer | default .Site.Params.blog_disclaimer }}
+        {{ if and $showDisclaimer $disclaimer }}
+        <aside aria-label="{{ i18n "disclaimer" | default "Disclaimer" }}" class="mt-10 p-5 rounded-lg bg-bg-secondary dark:bg-bg-tertiary border border-border-primary dark:border-border-primary text-sm text-text-secondary dark:text-text-secondary leading-relaxed">
+          <p class="flex items-start gap-2.5 m-0">
+            <i class="fas fa-info-circle text-primary dark:text-primary-light mt-1 flex-shrink-0" aria-hidden="true"></i>
+            <span><strong class="font-semibold text-text-primary dark:text-text-primary">{{ i18n "disclaimer" | default "Disclaimer" }}:</strong> {{ $disclaimer }}</span>
+          </p>
+        </aside>
+        {{ end }}
+      </article>
+
+      {{ if or .Params.tags (and .Content (gt (len .Content) 500)) }}
+      <!-- Sidebar with Related Content -->
+      <div class="lg:w-1/3">
+        <div class="sticky top-24 max-h-[calc(100vh-8rem)] flex flex-col">
+          <h2 class="text-xl font-bold mb-4 text-text-primary dark:text-text-primary flex-shrink-0">{{ i18n "relatedContent" }}</h2>
+          <div class="space-y-3 pr-2 overflow-y-auto flex-1 sidebar-scroll">
+            {{ $related := .Site.RegularPages.Related . | first 8 }}
+            {{ range $related }}
+            <a href="{{ .RelPermalink }}" class="block group">
+              <article class="bg-bg-secondary dark:bg-bg-tertiary rounded-md p-3 shadow-sm border border-border-primary dark:border-border-primary hover:shadow-md transition-shadow duration-200">
+                <!-- First row: Image and text in 2 columns -->
+                <div class="flex gap-3 mb-2">
+                  <!-- Image on the left -->
+                  <div class="w-16 flex-shrink-0">
+                    {{ if .Params.featured_image }}
+                    <div class="relative overflow-hidden">
+                      <img
+                        src="{{ .Params.featured_image }}"
+                        alt="{{ .Title }}"
+                        class="w-full h-16 object-contain bg-transparent transition-transform duration-300 group-hover:scale-105"
+                        loading="lazy"
+                      >
+                      <div class="absolute inset-0 bg-gradient-to-t from-text-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    {{ else }}
+                    <div class="h-16 bg-gradient-primary-lighter flex items-center justify-center">
+                      <i class="fas fa-project-diagram text-lg text-primary" aria-hidden="true"></i>
+                    </div>
+                    {{ end }}
+                  </div>
+
+                  <!-- Text content -->
+                  <div class="flex-1 min-w-0">
+                    <h3 class="text-sm font-semibold mb-1 text-text-primary dark:text-text-primary group-hover:text-primary dark:group-hover:text-primary-light transition-colors duration-300">
+                      {{ .Title }}
+                    </h3>
+
+                    {{ if .Description }}
+                    <p class="text-xs text-text-secondary dark:text-text-secondary leading-relaxed line-clamp-2">{{ .Description }}</p>
+                    {{ end }}
+                  </div>
+                </div>
+
+                <!-- Second row: Tags full width -->
+                {{ if .Params.tags }}
+                <div class="flex flex-wrap gap-1">
+                  {{ range first 3 .Params.tags }}
+                  <span class="bg-bg dark:bg-bg-secondary text-text-primary dark:text-text-primary px-1.5 py-0.5 rounded text-xs border border-border-primary dark:border-border-primary">
+                    {{ . }}
+                  </span>
+                  {{ end }}
+                </div>
+                {{ end }}
+              </article>
+            </a>
+            {{ end }}
+          </div>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

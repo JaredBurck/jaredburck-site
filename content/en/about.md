@@ -39,8 +39,11 @@ quickfacts:
       - 💡 Innovation
       - 🔓🧰 Open Source
       - 🔐 Security
+      - 🍽️ Food
       - 🎵 Music
       - 🚴 Cycling
+      - 🥾 Hiking
+      - 🏊 Swimming
       - 🧘 Yoga
       - ✈️ Traveling
   - title: "Languages"

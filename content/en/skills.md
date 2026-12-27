@@ -17,10 +17,10 @@ domains:
     description: "Designing and developing security and compliance features for LLM-based agents. Building enterprise-grade solutions with regulatory compliance for financial applications, leveraging Generative AI technologies."
     devicon_class: "devicon-tensorflow-original colored"
 
-  - icon: "database"
-    title: "Database & Data Management"
-    description: "Implementing and optimizing PostgreSQL database schemas, queries, and data pipelines. Handling complex relationships and ensuring regulatory compliance for financial-grade and/or healthcare-grade applications."
-    devicon_class: "devicon-postgresql-plain colored"
+  - icon: "cloud"
+    title: "Cloud & Platform Management"
+    description: "Designing, scaling, and securing hybrid, multi-cloud, and sovereign cloud platforms. Deploying and managing containerized, VM, and AI workloads across AWS, Azure, GCP, IBM Cloud, and on-premises data centers. Overseeing end-to-end platform operations, container orchestration, and automated deployments at enterprise scale."
+    devicon_class: "devicon-kubernetes-plain colored"
 
   - icon: "tools"
     title: "Engineering Expertise"
